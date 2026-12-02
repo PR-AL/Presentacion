@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.slidev/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+
+# Extracto del libro: solo local, no publicar
+docs/fuente-texto.txt
+
+# Archivos de configuración del entorno local
+.agents/
+skills-lock.json
