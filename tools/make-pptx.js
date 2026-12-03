@@ -27,7 +27,8 @@ const notes = [...fs.readFileSync('slides.md', 'utf8').matchAll(/<!--([\s\S]*?)-
   pptx.author = 'Alexander Martínez González, Omar Perrusquia Alegría, Adrian Alejandro Cruz Vélez, Sebastian Solorio Barrón, Luis Fernando Garfías Romero'
   pptx.company = 'Equipo 04'
 
-  for (let i = 0; i < 13; i++) {
+  const total = await page.evaluate(() => document.querySelectorAll('.slidev-page').length)
+  for (let i = 0; i < total; i++) {
     const shot = await page.screenshot({ type: 'png' })
     const slide = pptx.addSlide()
     slide.addImage({

@@ -9,7 +9,12 @@ const { chromium } = require('playwright-core')
   await page.waitForTimeout(2500)
   console.log('status:', response.status())
   console.log('title:', await page.title())
+  console.log('slide count:', await page.evaluate(() => document.querySelectorAll('.slidev-page').length))
   console.log('active slide:', await page.evaluate(() => document.querySelector('.slidev-page-active')?.getAttribute('data-slidev-no')))
+  console.log('slide 8 questions:', await page.evaluate(() => {
+    const s = document.querySelector('.slidev-page-8')
+    return s ? s.innerText.includes('¿Qué opinas: el control limita') && s.innerText.includes('¿Cuál principio consideras más importante') : false
+  }))
   console.log('text:', (await page.locator('.slidev-page-active').innerText()).slice(0, 220).replace(/\n/g, ' | '))
   console.log('images:', await page.evaluate(() => [...document.images].map(i => ({ src: i.currentSrc.split('/').slice(-1)[0], ok: i.complete && i.naturalWidth > 0 })).slice(0, 10)))
   console.log('audio:', await page.evaluate(() => { const a = document.querySelector('audio source'); return a ? { src: a.src, ok: !!a.src } : null }))

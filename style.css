@@ -1087,6 +1087,147 @@
 .slidev-layout .mini-quote { line-height: 1.4; }
 .slidev-layout .img-cap { line-height: 1.7; }
 
+/* ---------- Rubrica: fin del control + ejemplo ---------- */
+.bleed-example {
+  margin-top: 18px;
+  border-top: 1px solid rgba(242, 238, 228, 0.24);
+  padding-top: 10px;
+  max-width: 760px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(242, 238, 228, 0.82);
+}
+
+.bleed-example b {
+  color: var(--amber-soft);
+  font-weight: 500;
+}
+
+/* ---------- Rubrica: 7 principles on one slide ---------- */
+.prin-seven {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 9px;
+}
+
+.prin-seven .prin-card {
+  grid-column: span 3;
+  min-height: 168px;
+  padding: 11px 13px;
+}
+
+.prin-seven .prin-card:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+.prin-seven .pn {
+  font-size: 8px;
+  margin-bottom: 2px;
+}
+
+.prin-seven h3 {
+  font-size: 18px;
+  line-height: 1.08;
+  margin-bottom: 4px;
+}
+
+.prin-seven p {
+  font-size: 10.5px;
+  line-height: 1.34;
+}
+
+.prin-seven .watermark {
+  font-size: 46px;
+}
+
+/* ---------- Rubrica: group activity ---------- */
+.act-grid,
+.q-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin-top: 14px;
+}
+
+.act-card,
+.q-card {
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--amber);
+  border-radius: 8px;
+  padding: 13px 15px;
+  background: var(--card);
+  min-height: 206px;
+}
+
+.act-card.red { border-top-color: #B4473A; }
+.act-card.yellow { border-top-color: #D99A2B; }
+.act-card.green { border-top-color: #2A7D64; }
+
+.act-card .tag,
+.q-card .tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.act-card h3 {
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.act-card p,
+.q-card p {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(11, 26, 24, 0.78);
+}
+
+.act-card .prompt,
+.q-card .prompt {
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  margin-top: 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.q-card {
+  border-left: 3px solid var(--amber);
+  border-top: 1px solid var(--line);
+  min-height: 180px;
+}
+
+.q-card p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.act-foot {
+  border-left: 2px solid var(--amber);
+  padding: 2px 0 2px 12px;
+  margin-top: 14px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: rgba(11, 26, 24, 0.8);
+}
+
+.closing-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 /* ---------- Motion ---------- */
 .slidev-vclick-target {
   transition: opacity 0.4s ease, transform 0.4s ease;
@@ -1147,7 +1288,9 @@
 .slidev-page-active .p-step,
 .slidev-page-active .chip,
 .slidev-page-active .takeaways > div,
-.slidev-page-active .credit-block {
+.slidev-page-active .credit-block,
+.slidev-page-active .act-card,
+.slidev-page-active .q-card {
   animation: fadeUp 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
@@ -1176,6 +1319,13 @@
 
 .slidev-page-active .author-card:nth-child(6),
 .slidev-page-active .std-card:nth-child(6) { animation-delay: 0.52s; }
+
+.slidev-page-active .act-card:nth-child(1),
+.slidev-page-active .q-card:nth-child(1) { animation-delay: 0.12s; }
+.slidev-page-active .act-card:nth-child(2),
+.slidev-page-active .q-card:nth-child(2) { animation-delay: 0.22s; }
+.slidev-page-active .act-card:nth-child(3),
+.slidev-page-active .q-card:nth-child(3) { animation-delay: 0.32s; }
 
 .slidev-page-active .imp-item:nth-child(1) { animation-delay: 0.1s; }
 .slidev-page-active .imp-item:nth-child(2) { animation-delay: 0.15s; }

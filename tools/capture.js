@@ -1,40 +1,27 @@
 const { chromium } = require('playwright-core')
+const fs = require('fs')
 const path = require('path')
 
+const outDir = path.join('preview')
+fs.mkdirSync(outDir, { recursive: true })
+
 ;(async () => {
-  const browser = await chromium.launch({
-    executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe',
-    headless: true,
-  })
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
   await page.goto('http://localhost:3030', { waitUntil: 'networkidle' })
   await page.waitForTimeout(2600)
   await page.evaluate(() => document.fonts.ready)
+  await page.addStyleTag({ content: '.audio-dock{display:none!important}' })
 
   for (let i = 0; i < 20; i++) await page.keyboard.press('ArrowLeft')
-  await page.waitForTimeout(1400)
+  await page.waitForTimeout(1300)
 
-  for (let i = 1; i <= 13; i++) {
-    const no = await page.evaluate(() => {
-      const el = document.querySelector('.slidev-page-active')
-      return el ? el.getAttribute('data-slidev-no') : null
-    })
-    await page.screenshot({ path: path.join('assets', `shot-${String(i).padStart(2, '0')}.png`) })
-    console.log('slide', i, 'active', no)
+  const total = await page.evaluate(() => document.querySelectorAll('.slidev-page').length)
+  for (let i = 1; i <= total; i++) {
+    await page.screenshot({ path: path.join(outDir, `shot-${String(i).padStart(2, '0')}.png`) })
     await page.keyboard.press('ArrowRight')
-    await page.waitForTimeout(1700)
+    await page.waitForTimeout(1600)
   }
-
-  // Inspect the transition classes applied during a change
-  await page.keyboard.press('ArrowLeft')
-  await page.waitForTimeout(60)
-  const transitionInfo = await page.evaluate(() => {
-    const nodes = [...document.querySelectorAll('[class*="fade"]')]
-      .map(n => n.className)
-      .filter(c => typeof c === 'string' && c.includes('fade'))
-    return { nodes, duration: getComputedStyle(document.documentElement).getPropertyValue('--slidev-transition-duration') }
-  })
-  console.log('transition:', JSON.stringify(transitionInfo))
-
   await browser.close()
+  console.log('captured', total, 'slides')
 })()

@@ -1,16 +1,17 @@
 # Fundamentos del control: concepto, importancia y principios
 
-Presentación del Equipo 04 basada en el capítulo 6 de Münch Galindo, *Administración*.
+Presentación del Equipo 04 basada en el capítulo 6 de Münch Galindo, *Administración*. **9 diapositivas, 6 turnos, 5 integrantes.** Las tres preguntas al grupo están en la diapositiva 8; la actividad se hace de forma verbal.
 
 ## Archivos principales
 
 | Archivo | Descripción |
 | --- | --- |
-| `slides.md` | 13 diapositivas en formato Slidev (con notas del ponente). |
+| `slides.md` | 9 diapositivas en formato Slidev (con notas del ponente). |
+| `Guion-de-exposicion.md` | Reparto por turnos, preguntas externas y actividad. |
 | `style.css` | Sistema visual (tipografías, colores, tarjetas y animaciones). |
 | `global-top.vue` | Botón opcional de música ambiental. |
-| `Fundamentos-del-control.pdf` | Versión PDF vectorial, 13 páginas 16:9. |
-| `Fundamentos-del-control.pptx` | Versión PPTX con las 13 diapositivas y notas. |
+| `Fundamentos-del-control.pdf` | Versión PDF vectorial, 9 páginas 16:9. |
+| `Fundamentos-del-control.pptx` | Versión PPTX con las 9 diapositivas y notas. |
 | `Vista-general.jpg` | Vista previa de todas las diapositivas. |
 | `tools/deploy-pages.ps1` | Publicación del sitio en la rama `gh-pages`. |
 | `docs/fuente-texto.txt` | Texto extraído del documento base (archivo local, excluido del repositorio público). |
